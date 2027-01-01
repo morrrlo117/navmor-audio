@@ -1226,6 +1226,8 @@
             }
 
         }
+    html.navmor-audio-embedded, html.navmor-audio-embedded body {min-height:0; height:auto;}
+        html.navmor-audio-embedded body {padding: 18px 12px; align-items:flex-start;}
     </style>
 </head>
 
@@ -1371,6 +1373,7 @@
 
 
     <script>
+        if (window.parent !== window) document.documentElement.classList.add('navmor-audio-embedded');
 
         const tracks = {
 
@@ -2369,14 +2372,14 @@
         resizeOscilloscope();
         drawIdleScreen();
 
-        commandInput.focus();
+        if (window.parent === window) commandInput.focus();
 
         updateTerminalCaret();
 
         function sendPageHeight() {
 
             const height =
-                document.documentElement.scrollHeight;
+                Math.ceil(document.querySelector('.terminal').getBoundingClientRect().height + parseFloat(getComputedStyle(document.body).paddingTop) + parseFloat(getComputedStyle(document.body).paddingBottom) + 1);
 
             window.parent.postMessage(
                 {

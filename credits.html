@@ -671,7 +671,7 @@
         function sendResourcesHeight() {
 
             const height =
-                document.documentElement.scrollHeight;
+                Math.ceil(resources.getBoundingClientRect().height + 1);
 
             window.parent.postMessage(
                 {
